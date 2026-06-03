@@ -166,8 +166,20 @@ export function checkBadges(player: PlayerData): PlayerData {
 export const XP_PER_CORRECT = 10;
 export const XP_PER_LEVEL = 100;
 
+// Level berbasis tier XP (sesuai spesifikasi):
+// 0-100 Pemula, 101-250 Pintar, 251-500 Jenius Muda, 501+ Master BrainBuzz.
+export type XPTierName = 'Pemula' | 'Pintar' | 'Jenius Muda' | 'Master BrainBuzz';
+
+export function getXPTier(xp: number): { tierName: XPTierName; level: number } {
+  if (xp <= 100) return { tierName: 'Pemula', level: 1 };
+  if (xp <= 250) return { tierName: 'Pintar', level: 2 };
+  if (xp <= 500) return { tierName: 'Jenius Muda', level: 3 };
+  return { tierName: 'Master BrainBuzz', level: 4 };
+}
+
 export function addXP(player: PlayerData, amount: number): PlayerData {
   const newXP = player.xp + amount;
-  const newLevel = Math.floor(newXP / XP_PER_LEVEL) + 1;
-  return { ...player, xp: newXP, level: newLevel };
+  const { level } = getXPTier(newXP);
+  return { ...player, xp: newXP, level };
 }
+
